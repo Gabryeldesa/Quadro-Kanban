@@ -1,18 +1,19 @@
-// card sendo arrastado
+// guarda o card sendo arrastado
 let draggedCard = null;
 
 // ================= TEMA =================
 const toggleBtn = document.getElementById('toggleTheme');
 
-// troca tema
-toggleBtn.addEventListener('click', () => {
+// troca entre claro/escuro
+toggleBtn.onclick = () => {
   document.body.classList.toggle('dark');
 
   toggleBtn.textContent =
     document.body.classList.contains('dark') ? '☀️' : '🌙';
 
+  // salva no navegador
   localStorage.setItem('theme', document.body.classList.contains('dark'));
-});
+};
 
 // carrega tema salvo
 if (localStorage.getItem('theme') === 'true') {
@@ -22,18 +23,21 @@ if (localStorage.getItem('theme') === 'true') {
 
 // ================= SALVAR =================
 function saveData() {
-  const columns = document.querySelectorAll('.cards');
   const data = [];
 
-  columns.forEach(column => {
-    const cards = column.querySelectorAll('.card span');
-    const columnData = [];
+  // percorre colunas
+  document.querySelectorAll('.cards').forEach(col => {
+    const colData = [];
 
-    cards.forEach(card => columnData.push(card.textContent));
+    // pega textos dos cards
+    col.querySelectorAll('.card span').forEach(c => {
+      colData.push(c.textContent);
+    });
 
-    data.push(columnData);
+    data.push(colData);
   });
 
+  // salva no navegador
   localStorage.setItem('kanbanData', JSON.stringify(data));
 }
 
@@ -42,11 +46,9 @@ function loadData() {
   const data = JSON.parse(localStorage.getItem('kanbanData'));
   if (!data) return;
 
-  const columns = document.querySelectorAll('.cards');
-
-  columns.forEach((column, index) => {
-    data[index].forEach(text => {
-      column.appendChild(createCard(text));
+  document.querySelectorAll('.cards').forEach((col, i) => {
+    data[i].forEach(text => {
+      col.appendChild(createCard(text));
     });
   });
 }
@@ -55,34 +57,34 @@ function loadData() {
 function createCard(text) {
   const card = document.createElement('div');
   card.className = 'card';
-  card.draggable = true; // drag desktop
+  card.draggable = true; // drag no PC
 
-  // texto
   const span = document.createElement('span');
   span.textContent = text;
 
-  // editar texto
+  // editar com duplo clique
   span.addEventListener('dblclick', () => {
     span.contentEditable = true;
     span.focus();
   });
 
+  // sair da edição
   span.addEventListener('blur', () => {
     span.contentEditable = false;
     saveData();
   });
 
   // botão excluir
-  const deleteBtn = document.createElement('button');
-  deleteBtn.textContent = 'X';
-  deleteBtn.className = 'delete-btn';
+  const btn = document.createElement('button');
+  btn.textContent = 'X';
+  btn.className = 'delete-btn';
 
-  deleteBtn.addEventListener('click', () => {
+  btn.onclick = () => {
     card.remove();
     saveData();
-  });
+  };
 
-  // ===== DRAG DESKTOP =====
+  // ===== DRAG PC =====
   card.addEventListener('dragstart', () => {
     draggedCard = card;
     card.classList.add('dragging');
@@ -93,14 +95,25 @@ function createCard(text) {
     saveData();
   });
 
-  // ===== DRAG MOBILE =====
-  card.addEventListener('touchstart', () => {
-    draggedCard = card;
-    card.classList.add('dragging');
+  // ===== DRAG CELULAR (segurar) =====
+  let pressTimer = null;
+  let isDragging = false;
+
+  // começou a tocar
+  card.addEventListener('touchstart', (e) => {
+    if (e.target.tagName === 'BUTTON') return;
+
+    // ativa drag após segurar
+    pressTimer = setTimeout(() => {
+      draggedCard = card;
+      card.classList.add('dragging');
+      isDragging = true;
+    }, 300);
   });
 
+  // movendo dedo
   card.addEventListener('touchmove', (e) => {
-    if (!draggedCard) return;
+    if (!isDragging || !draggedCard) return;
 
     const touch = e.touches[0];
     const target = document.elementFromPoint(touch.clientX, touch.clientY);
@@ -108,84 +121,78 @@ function createCard(text) {
 
     if (!column) return;
 
-    const afterElement = getDragAfterElement(column, touch.clientY);
+    const after = getDragAfterElement(column, touch.clientY);
 
-    if (!afterElement) {
-      column.appendChild(draggedCard);
-    } else {
-      column.insertBefore(draggedCard, afterElement);
-    }
+    if (!after) column.appendChild(draggedCard);
+    else column.insertBefore(draggedCard, after);
   });
 
+  // soltou
   card.addEventListener('touchend', () => {
-    if (!draggedCard) return;
+    clearTimeout(pressTimer);
 
-    draggedCard.classList.remove('dragging');
-    draggedCard = null;
-    saveData();
+    if (isDragging) {
+      draggedCard.classList.remove('dragging');
+      draggedCard = null;
+      saveData();
+    }
+
+    isDragging = false;
   });
 
-  card.appendChild(span);
-  card.appendChild(deleteBtn);
-
+  card.append(span, btn);
   return card;
 }
 
 // ================= ADICIONAR CARD =================
-document.querySelectorAll('.add-card').forEach(container => {
-  const input = container.querySelector('input');
-  const button = container.querySelector('button');
-  const cardsContainer = container.parentElement.querySelector('.cards');
+document.querySelectorAll('.add-card').forEach(box => {
+  const input = box.querySelector('input');
+  const btn = box.querySelector('button');
+  const cards = box.parentElement.querySelector('.cards');
 
-  function addCard() {
-    if (input.value.trim() === '') return;
+  function add() {
+    if (!input.value.trim()) return;
 
-    const card = createCard(input.value);
-    cardsContainer.appendChild(card);
-
+    cards.appendChild(createCard(input.value));
     input.value = '';
     saveData();
   }
 
-  // botão
-  button.addEventListener('click', addCard);
+  // clique
+  btn.onclick = add;
 
-  // enter
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') addCard();
-  });
+  // tecla enter
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter') add();
+  };
 });
 
-// ================= DRAG DESKTOP ENTRE COLUNAS =================
+// ================= DRAG ENTRE COLUNAS (PC) =================
 document.querySelectorAll('.cards').forEach(column => {
   column.addEventListener('dragover', (e) => {
     e.preventDefault();
 
-    const afterElement = getDragAfterElement(column, e.clientY);
+    const after = getDragAfterElement(column, e.clientY);
 
-    if (afterElement == null) {
-      column.appendChild(draggedCard);
-    } else {
-      column.insertBefore(draggedCard, afterElement);
-    }
+    if (!after) column.appendChild(draggedCard);
+    else column.insertBefore(draggedCard, after);
   });
 });
 
-// posição do card
+// calcula posição do card
 function getDragAfterElement(container, y) {
-  const elements = [...container.querySelectorAll('.card:not(.dragging)')];
+  const els = [...container.querySelectorAll('.card:not(.dragging)')];
 
-  return elements.reduce((closest, child) => {
-    const box = child.getBoundingClientRect();
-    const offset = y - box.top - box.height / 2;
+  return els.reduce((closest, el) => {
+    const box = el.getBoundingClientRect();
+    const offset = y - box.top - el.offsetHeight / 2;
 
     if (offset < 0 && offset > closest.offset) {
-      return { offset: offset, element: child };
-    } else {
-      return closest;
-    }
-  }, { offset: Number.NEGATIVE_INFINITY }).element;
+      return { offset, element: el };
+    } else return closest;
+
+  }, { offset: -Infinity }).element;
 }
 
-// iniciar
+// iniciar sistema
 loadData();

@@ -1,4 +1,4 @@
-/* cores */
+/* cores padrão */
 :root {
   --bg: #f4f6f8;
   --column: #e3e7eb;
@@ -14,7 +14,7 @@
   --text: #fff;
 }
 
-/* reset */
+/* reset básico */
 * {
   margin: 0;
   padding: 0;
@@ -29,7 +29,7 @@ body {
   padding: 20px;
 }
 
-/* botão tema */
+/* botão de tema */
 #toggleTheme {
   position: fixed;
   top: 10px;
@@ -41,12 +41,12 @@ body {
   cursor: pointer;
 }
 
-/* grid */
+/* layout principal */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  align-items: start;
+  align-items: start; /* evita crescer junto */
 }
 
 /* responsivo */
@@ -63,7 +63,7 @@ body {
   border-radius: 10px;
 }
 
-/* lista de cards */
+/* área dos cards */
 .cards {
   min-height: 50px;
 }
@@ -80,6 +80,11 @@ body {
   align-items: center;
 
   cursor: grab;
+
+  /* evita selecionar texto no celular */
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
 
 /* efeito ao arrastar */
@@ -87,7 +92,12 @@ body {
   opacity: 0.5;
 }
 
-/* texto */
+/* permite selecionar quando editar */
+.card span[contenteditable="true"] {
+  user-select: text;
+}
+
+/* texto do card */
 .card span {
   flex: 1;
 }

@@ -5,26 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Kanban Board</title>
 
-  <!-- CSS -->
+  <!-- arquivo de estilos -->
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-  <!-- botão dark mode -->
+  <!-- botão de tema -->
   <button id="toggleTheme">🌙</button>
 
   <!-- título -->
   <h1>Quadro Kanban</h1>
 
-  <!-- board -->
+  <!-- container principal -->
   <div class="board">
 
     <!-- coluna -->
     <div class="column">
       <h2>A Fazer</h2>
+
+      <!-- onde ficam os cards -->
       <div class="cards"></div>
 
+      <!-- adicionar card -->
       <div class="add-card">
         <input type="text" placeholder="Novo card" />
         <button>+</button>
@@ -55,7 +58,7 @@
 
   </div>
 
-  <!-- JS -->
+  <!-- script -->
   <script src="script.js"></script>
 </body>
 </html>
