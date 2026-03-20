@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kanban Board</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- BOTÃO DARK MODE -->
+  <button id="toggleTheme">🌙 Dark Mode</button>
+
+  <h1>Quadro Kanban</h1>
+
+  <div class="board">
+
+    <div class="column">
+      <h2>A Fazer</h2>
+      <div class="cards"></div>
+      <div class="add-card">
+        <input type="text" placeholder="Novo card" />
+        <button>+</button>
+      </div>
+    </div>
+
+    <div class="column">
+      <h2>Fazendo</h2>
+      <div class="cards"></div>
+      <div class="add-card">
+        <input type="text" placeholder="Novo card" />
+        <button>+</button>
+      </div>
+    </div>
+
+    <div class="column">
+      <h2>Concluído</h2>
+      <div class="cards"></div>
+      <div class="add-card">
+        <input type="text" placeholder="Novo card" />
+        <button>+</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* cores */
+:root {
+  --bg: #f4f6f8;
+  --column: #e3e7eb;
+  --card: #ffffff;
+  --text: #000;
+}
+
+/* dark */
+.dark {
+  --bg: #1e1e1e;
+  --column: #2c2c2c;
+  --card: #3a3a3a;
+  --text: #fff;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* body */
+body {
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  transition: 0.3s;
+}
+
+/* botão tema */
+#toggleTheme {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.1);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+#toggleTheme:hover {
+  background: rgba(0,0,0,0.2);
+  transform: scale(1.1);
+}
+
+/* título */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* grid */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* coluna */
+.column {
+  background: var(--column);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* área cards */
+.cards {
+  min-height: 50px;
+}
+
+/* card */
+.card {
+  background: var(--card);
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+/* texto */
+.card span {
+  flex: 1;
+}
+
+/* excluir */
+.delete-btn {
+  background: red;
+  color: white;
+  border: none;
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
