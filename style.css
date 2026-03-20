@@ -1,4 +1,3 @@
-/* cores */
 :root {
   --bg: #f4f6f8;
   --column: #e3e7eb;
@@ -6,7 +5,6 @@
   --text: #000;
 }
 
-/* dark */
 .dark {
   --bg: #1e1e1e;
   --column: #2c2c2c;
@@ -14,15 +12,13 @@
   --text: #fff;
 }
 
-/* reset */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
+  font-family: Arial;
 }
 
-/* body */
 body {
   background: var(--bg);
   color: var(--text);
@@ -30,7 +26,6 @@ body {
   transition: 0.3s;
 }
 
-/* botão tema */
 #toggleTheme {
   position: fixed;
   top: 10px;
@@ -42,26 +37,8 @@ body {
   background: rgba(0,0,0,0.1);
   color: var(--text);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  backdrop-filter: blur(5px);
-  transition: 0.3s;
 }
 
-#toggleTheme:hover {
-  background: rgba(0,0,0,0.2);
-  transform: scale(1.1);
-}
-
-/* título */
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-/* grid */
 .board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -69,52 +46,50 @@ h1 {
   align-items: start;
 }
 
-/* responsivo */
 @media (max-width: 768px) {
   .board {
     grid-template-columns: 1fr;
   }
 }
 
-/* coluna */
 .column {
   background: var(--column);
   padding: 15px;
   border-radius: 10px;
 }
 
-/* área cards */
+/* efeito ao arrastar coluna */
+.column.dragging {
+  opacity: 0.8;
+  transform: rotate(2deg);
+}
+
 .cards {
   min-height: 50px;
 }
 
-/* card */
 .card {
   background: var(--card);
   padding: 10px;
   margin-bottom: 10px;
   border-radius: 8px;
-  cursor: grab;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: 0.2s;
-}
 
-.card:hover {
-  transform: scale(1.02);
+  cursor: grab;
+  transition: 0.2s;
 }
 
 .card.dragging {
   opacity: 0.5;
 }
 
-/* texto */
 .card span {
   flex: 1;
 }
 
-/* excluir */
 .delete-btn {
   background: red;
   color: white;
